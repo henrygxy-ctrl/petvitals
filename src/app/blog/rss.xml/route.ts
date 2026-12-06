@@ -20,8 +20,10 @@ function escapeXml(value: string) {
   });
 }
 
-export async function GET() {
-  const posts = getAllPosts();
+export async function GET(request?: Request) {
+  const pinterest = new URL(request?.url || SITE_BASE_URL).searchParams.get("channel") === "pinterest";
+  const launchSlugs = ["is-vinegar-floor-cleaner-safe-for-pets", "can-cats-walk-on-floors-after-mopping", "disinfectants-safe-for-cats", "pet-insurance-worth-it", "does-pet-insurance-cover-emergency-surgery"];
+  const posts = pinterest ? getAllPosts().filter((post) => launchSlugs.includes(post.slug)) : getAllPosts();
   const latestPostDate = posts.reduce<Date | null>((latest, post) => {
     const postDate = new Date(post.date);
     return !latest || postDate > latest ? postDate : latest;
@@ -32,9 +34,10 @@ export async function GET() {
       (post) => `
     <item>
       <title><![CDATA[${post.title}]]></title>
-      <link>${SITE_BASE_URL}/blog/${post.slug}</link>
+      <link>${escapeXml(`${SITE_BASE_URL}/blog/${post.slug}${pinterest ? "?utm_source=pinterest&utm_medium=organic_social&utm_campaign=petvitals_guides" : ""}`)}</link>
       <guid isPermaLink="true">${SITE_BASE_URL}/blog/${post.slug}</guid>
       <description><![CDATA[${post.excerpt}]]></description>
+      <media:content url="${escapeXml(`${SITE_BASE_URL}/api/og/blog/${post.slug}?format=${pinterest ? "pin" : "og"}&v=${post.updated || post.date}`)}" medium="image" type="image/png" width="${pinterest ? 1000 : 1200}" height="${pinterest ? 1500 : 630}" />
       <pubDate>${new Date(post.date).toUTCString()}</pubDate>
       <category>${escapeXml(post.category)}</category>
       ${post.tags.map((tag) => `<category>${escapeXml(tag)}</category>`).join("\n      ")}
@@ -43,14 +46,14 @@ export async function GET() {
     .join("");
 
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>${SITE_NAME} Blog</title>
     <link>${SITE_BASE_URL}/blog</link>
     <description>${SITE_DESCRIPTION}</description>
     <language>en-us</language>
     <lastBuildDate>${(latestPostDate ?? new Date("2026-07-11")).toUTCString()}</lastBuildDate>
-    <atom:link href="${SITE_BASE_URL}/blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="${SITE_BASE_URL}/blog/rss.xml${pinterest ? "?channel=pinterest" : ""}" rel="self" type="application/rss+xml"/>
     ${items}
   </channel>
 </rss>`;

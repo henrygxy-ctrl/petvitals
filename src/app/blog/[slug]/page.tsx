@@ -28,6 +28,7 @@ import { ArticleTools } from "@/components/blog/article-tools";
 import { ArticleActionStrip } from "@/components/blog/article-action-strip";
 import { EditorialTrustPanel } from "@/components/blog/editorial-trust-panel";
 import { NavHeader } from "@/components/landing/nav-header";
+import { ShareGuide } from "@/components/share/share-guide";
 import { ArrowRight, Calendar, Clock, Tag, User } from "lucide-react";
 
 interface Props {
@@ -191,6 +192,8 @@ export default async function BlogArticlePage({ params }: Props) {
             />
 
             <TableOfContents />
+
+            <ShareGuide title={post.title} />
 
             <ArticleActionStrip slug={post.slug} />
 

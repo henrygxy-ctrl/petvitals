@@ -2,6 +2,7 @@ import { ArrowRight, Download } from "lucide-react";
 import { DownloadFollowupLink, DownloadLink } from "@/components/downloads/download-link";
 import { NewsletterSignup } from "@/components/newsletter/newsletter-signup";
 import { getNewsletterConfig } from "@/lib/newsletter";
+import { ShareGuide } from "@/components/share/share-guide";
 
 type DownloadVariant = "poison" | "puppy" | "insurance" | "emergency" | "cleaning" | "both" | "costs";
 
@@ -92,6 +93,7 @@ export function DownloadResourceCard({ variant }: DownloadResourceCardProps) {
                 <ArrowRight className="h-4 w-4" />
               </DownloadFollowupLink>
             </div>
+            <ShareGuide title={resource.title} href={resource.followupHref} />
           </div>
         ))}
       </div>

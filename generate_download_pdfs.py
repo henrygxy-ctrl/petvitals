@@ -5,6 +5,9 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.units import inch
 from reportlab.pdfgen import canvas
+from reportlab.graphics import renderPDF
+from reportlab.graphics.shapes import Drawing
+from reportlab.graphics.barcode.qr import QrCodeWidget
 
 
 OUT_DIR = Path("public/downloads")
@@ -53,7 +56,24 @@ def section_title(c, title, y):
     return y - 0.36 * inch
 
 
-def footer(c):
+def footer(c, path):
+    destinations = {
+        "pet-insurance-cost-comparison-checklist.pdf": "/insurance/pet-insurance-cost",
+        "emergency-vet-cost-checklist.pdf": "/insurance/emergency-vet-cost",
+        "pet-safe-cleaning-checklist.pdf": "/pet-safe-cleaning",
+    }
+    url = "https://www.getpetvitals.com" + destinations[path.name] + "?utm_source=printable&utm_medium=referral&utm_campaign=petvitals_checklists"
+    qr = QrCodeWidget(url)
+    x1, y1, x2, y2 = qr.getBounds()
+    size = 52
+    drawing = Drawing(size, size, transform=[size / (x2 - x1), 0, 0, size / (y2 - y1), 0, 0])
+    drawing.add(qr)
+    renderPDF.draw(drawing, c, PAGE_W - MARGIN - size, 0.65 * inch)
+    c.setFillColor(MUTED)
+    c.setFont("Helvetica", 8)
+    c.drawRightString(PAGE_W - MARGIN - size - 8, 1.08 * inch, "Read the guide or share it with a pet caregiver")
+    c.drawRightString(PAGE_W - MARGIN - size - 8, 0.9 * inch, "getpetvitals.com")
+    c.linkURL(url, (PAGE_W - MARGIN - 270, 0.65 * inch, PAGE_W - MARGIN, 1.4 * inch), relative=0)
     c.setStrokeColor(LINE)
     c.line(MARGIN, 0.55 * inch, PAGE_W - MARGIN, 0.55 * inch)
     c.setFillColor(MUTED)
@@ -121,7 +141,7 @@ def insurance_checklist(path):
         "Decision rule",
         "A cheaper policy is not automatically better. Choose the quote that keeps a large emergency affordable after deductible, coinsurance, annual limit, and exclusions.",
     )
-    footer(c)
+    footer(c, path)
     c.save()
 
 
@@ -162,7 +182,7 @@ def emergency_checklist(path):
         "Emergency rule",
         "Do not wait for severe symptoms after toxin exposure, inability to urinate, breathing trouble, collapse, seizure, major trauma, repeated vomiting, or pale gums. Call a veterinarian or emergency clinic.",
     )
-    footer(c)
+    footer(c, path)
     c.save()
 
 
@@ -203,7 +223,7 @@ def cleaning_checklist(path):
         "Exposure rule",
         "If a pet licks a wet cleaner, walks through chemicals and grooms, vomits, drools, coughs, trembles, seems weak, or has skin or eye irritation, save the product label and call a veterinarian or poison hotline.",
     )
-    footer(c)
+    footer(c, path)
     c.save()
 
 

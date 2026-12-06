@@ -28,13 +28,16 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
 
   const theme = getTheme(post.category);
   const title = post.seo?.title || post.title;
+  const pin = req.nextUrl.searchParams.get("format") === "pin";
+  const width = pin ? 1000 : 1200;
+  const height = pin ? 1500 : 630;
 
   const resp = new ImageResponse(
     (
       <div
         style={{
-          width: 1200,
-          height: 630,
+          width,
+          height,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
@@ -64,7 +67,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
         {/* Title */}
         <div
           style={{
-            fontSize: 52,
+            fontSize: pin ? 78 : 52,
             fontWeight: 800,
             color: "#0f172a",
             lineHeight: 1.15,
@@ -75,11 +78,18 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
           {title}
         </div>
 
+        {pin && <div style={{ display: "flex", flexDirection: "column", marginTop: 48, gap: 32 }}>
+          <div style={{ fontSize: 30, lineHeight: 1.5, color: "#334155" }}>{post.excerpt}</div>
+          <div style={{ fontSize: 26, color: theme.accent }}>Read the free guide. Save it for later.</div>
+        </div>}
+
         {/* Bottom row */}
         <div
           style={{
             display: "flex",
-            alignItems: "center",
+            alignItems: pin ? "flex-start" : "center",
+            flexDirection: pin ? "column" : "row",
+            gap: pin ? 20 : 0,
             justifyContent: "space-between",
             marginTop: 48,
             borderTop: `2px solid ${theme.accent}30`,
@@ -108,14 +118,14 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
             </span>
           </div>
           <span style={{ fontSize: 18, color: "#94a3b8" }}>
-            {SITE_BASE_URL.replace("https://", "")}/blog/{post.slug}
+            {pin ? "getpetvitals.com" : `${SITE_BASE_URL.replace("https://", "")}/blog/${post.slug}`}
           </span>
         </div>
       </div>
     ),
     {
-      width: 1200,
-      height: 630,
+      width,
+      height,
     }
   );
 
