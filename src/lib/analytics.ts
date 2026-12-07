@@ -110,7 +110,8 @@ export function googleTag(command: string, value: string | Date, params?: Analyt
   window.dataLayer = window.dataLayer || [];
   // gtag.js consumes command arguments, not GTM-style { event: ... } objects.
   window.gtag = window.gtag || function () { window.dataLayer!.push(arguments); };
-  window.gtag(command, value, params);
+  if (params === undefined) window.gtag(command, value);
+  else window.gtag(command, value, params);
 }
 
 export function updateAnalyticsConsent() {
