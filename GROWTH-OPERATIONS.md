@@ -14,13 +14,13 @@ Sharing records `guide_share_start`, `guide_share_complete` for successful nativ
 
 Connect a free business account and claim `www.getpetvitals.com` before enabling publishing. The reviewed five-post feed is:
 
-`https://www.getpetvitals.com/blog/rss.xml?channel=pinterest`
+`https://www.getpetvitals.com/pinterest/rss.xml`
 
 The authorized brand profile is `https://www.pinterest.com/henrygxy/` (display name PetVitals). The owner confirmed China as the actual operator country. The business onboarding country selector did not offer mainland China; do not submit Japan or another invented location. Website claiming succeeded on 2026-12-07. The feed above is connected to the public board `https://www.pinterest.com/henrygxy/petvitals-pet-safety-vet-cost-guides/`. Check actual Pin history and processing errors; saved feed settings do not prove publication.
 
 The general RSS remains available at `/blog/rss.xml`. Both include images. The launch feed uses 1000 x 1500 PNGs and `pinterest / organic_social` links. Preserve item GUIDs and check published Pins before changing the launch list. Updating a feed does not guarantee that an existing item will be republished.
 
-On 2026-12-07, the public board actually contained 44 published Pins, including all five launch articles. Actual Pin URLs are recorded in `outputs/pinterest-pin-inventory-2026-12-07.json` in the execution workspace. One inspected Pin linked to the correct article with `utm_source=Pinterest&utm_medium=organic`; include this platform-added attribution when reading GA4. The saved feed had the query parameter, but the published set matched the general feed; the exact platform cause is unverified. Use `/pinterest/rss.xml` for the five-item feed independently of query parameters. The old query URL remains compatible and all GUIDs stay unchanged. Replace the existing feed entry rather than adding a second one. Do not manually republish any of the existing 44 articles.
+On 2026-12-07, the public board actually contained 44 published Pins, including all five launch articles. Actual Pin URLs are recorded in `outputs/pinterest-pin-inventory-2026-12-07.json` in the execution workspace. One inspected Pin linked to the correct article with `utm_source=Pinterest&utm_medium=organic`; include this platform-added attribution when reading GA4. The saved feed had the query parameter, but the published set matched the general feed; the exact platform cause is unverified. After deploying and verifying `/pinterest/rss.xml` (five portrait items), the existing feed entry was edited to this dedicated URL; Pinterest displayed the saved URL and same board. The old query URL remains compatible and all GUIDs stay unchanged. No second feed or manual duplicate Pin was created. Check subsequent processing and the 44-item inventory before publishing anything else.
 
 Prepare a local launch pack with `node scripts/prepare-growth-launch.mjs <output-directory>`; pass a local base URL as the second argument for pre-release verification. This validates all five image sizes and writes matching copy. This prepares files, and does not publish to any social account.
 
