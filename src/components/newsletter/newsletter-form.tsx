@@ -114,7 +114,7 @@ export function NewsletterForm({
             placeholder="your@email.com"
             required
             disabled={status === "loading"}
-            className="flex-1 min-w-0 h-11 text-base sm:text-sm"
+            className="min-h-11 flex-1 min-w-0 h-11 text-base sm:text-sm"
           />
           <button
             type="submit"
