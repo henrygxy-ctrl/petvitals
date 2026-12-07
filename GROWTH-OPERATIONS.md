@@ -14,13 +14,17 @@ Connect a free business account and claim `www.getpetvitals.com` before enabling
 
 `https://www.getpetvitals.com/blog/rss.xml?channel=pinterest`
 
+The authorized brand profile is `https://www.pinterest.com/henrygxy/` (display name PetVitals). The owner confirmed China as the actual operator country. The business onboarding country selector did not offer mainland China; do not submit Japan or another invented location. Organic profile settings and website claiming are accessible separately. Website verification is in root metadata; confirm the claim in Pinterest before publishing.
+
 The general RSS remains available at `/blog/rss.xml`. Both include images. The launch feed uses 1000 x 1500 PNGs and `pinterest / organic_social` links. Preserve item GUIDs and check published Pins before changing the launch list. Updating a feed does not guarantee that an existing item will be republished.
 
 Prepare a local launch pack with `node scripts/prepare-growth-launch.mjs <output-directory>`; pass a local base URL as the second argument for pre-release verification. This validates all five image sizes and writes matching copy. This prepares files, and does not publish to any social account.
 
 ## Subscription and email
 
-Registration email authorized by the owner: `henrygxy@gmail.com`. Start with free plans and zero advertising spend. Brevo is not yet connected. Website forms require server-only `BREVO_API_KEY`, positive `BREVO_NEWSLETTER_LIST_ID`, and a valid `BREVO_DOI_TEMPLATE_ID`. Keep the working PDF fallback until real service configuration exists.
+Registration email authorized by the owner: `henrygxy@gmail.com`. Start with free plans and zero advertising spend. Brevo is connected: verified sender 1, newsletter list 3, active confirmation template 1 tagged `optin`. The owner separately authorized the three server-only Production variables and the deployment on 2026-12-07; the live form was verified after deployment. Website forms require server-only `BREVO_API_KEY`, positive `BREVO_NEWSLETTER_LIST_ID`, and a valid `BREVO_DOI_TEMPLATE_ID`.
+
+The owner-only confirmation test was delivered and confirmed; exclude this subscriber from acquisition metrics. The live-form Gmail alias test returned the pending-confirmation message, but its delivery was not verified. No weekly campaign has been sent. Gmail sender verification is not domain authentication. Welcome/unsubscribe end-to-end validation and a real mailing address for the welcome template remain outstanding; do not send unresolved placeholders. The API key is stored in ignored `.env.local` and Vercel Secret variables, expires 2027-12-06, and may expire after 90 days without use. Never copy its value into this runbook or an execution record.
 
 Complete and test sender verification, double opt-in, confirmation redirects, unsubscribe and one welcome email before launching weekly mail. Tax, banking and affiliate-account settings are separate. Never expose API keys in public files or logs. Do not buy lists or contact non-subscribers. Sending is limited to one useful email per week to confirmed, non-unsubscribed contacts, with deduplication and a sending record.
 

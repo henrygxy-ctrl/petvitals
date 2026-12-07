@@ -26,6 +26,11 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description: SITE_DESCRIPTION,
+  verification: {
+    other: {
+      "p:domain_verify": "290d422434fcbb336677755d3726158b",
+    },
+  },
   keywords: [
     "can dogs eat",
     "pet toxicity checker",
