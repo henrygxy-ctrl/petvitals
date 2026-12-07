@@ -63,7 +63,7 @@ export function DownloadResourceCard({ variant }: DownloadResourceCardProps) {
   const interest = resources.map((resource) => resource.title).join(", ");
 
   return (
-    <section className="not-prose my-8 border-y py-6">
+    <section id={`download-resource-${variant}`} className="not-prose my-8 scroll-mt-24 border-y py-6">
       <div className="flex items-center gap-2 text-sm font-semibold text-primary">
         <Download className="h-4 w-4" />
         <span>Free printable resource</span>
@@ -78,7 +78,7 @@ export function DownloadResourceCard({ variant }: DownloadResourceCardProps) {
                 href={resource.href}
                 title={resource.title}
                 variant={variant}
-                className="inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
               >
                 Download PDF
                 <Download className="h-4 w-4" />
@@ -87,7 +87,7 @@ export function DownloadResourceCard({ variant }: DownloadResourceCardProps) {
                 href={resource.followupHref}
                 title={resource.title}
                 variant={variant}
-                className="inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium hover:bg-muted"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium hover:bg-muted"
               >
                 {resource.followupLabel}
                 <ArrowRight className="h-4 w-4" />

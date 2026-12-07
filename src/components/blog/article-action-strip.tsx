@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Search, ShieldCheck } from "lucide-react";
+import { ArrowRight, Download, Search, ShieldCheck } from "lucide-react";
 
 interface ArticleActionStripProps {
   slug: string;
@@ -88,6 +88,15 @@ export function ArticleActionStrip({ slug }: ArticleActionStripProps) {
               {actions.primary.label}
               <ArrowRight className="h-4 w-4" />
             </Link>
+            {CLEANING_SLUGS.has(slug) && slug !== "pet-friendly-cleaning-products" && (
+              <Link
+                href="#download-resource-cleaning"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md border bg-background px-3 py-2 text-sm font-medium hover:bg-muted"
+              >
+                <Download className="h-4 w-4" />
+                Free cleaning checklist
+              </Link>
+            )}
             <Link
               href={actions.secondary.href}
               className="inline-flex min-h-11 items-center gap-2 rounded-md border bg-background px-3 py-2 text-sm font-medium hover:bg-muted"

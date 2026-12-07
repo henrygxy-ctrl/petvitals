@@ -36,6 +36,9 @@ export function DownloadLink({
   return (
     <a
       href={href}
+      download
+      target="_blank"
+      rel="noopener"
       onClick={() =>
         trackAnalyticsEvent("pdf_download_click", {
           resource_title: title,
