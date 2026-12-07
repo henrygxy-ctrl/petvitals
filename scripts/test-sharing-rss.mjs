@@ -21,10 +21,14 @@ const full = await (await rss.GET()).text();
 assert.equal((full.match(/<item>/g) || []).length, posts.length);
 const launch = await (await rss.GET(new Request(`${constants.SITE_BASE_URL}/blog/rss.xml?channel=pinterest`))).text();
 assert.equal((launch.match(/<item>/g) || []).length, 5);
+const pathLaunch = await (await rss.GET(new Request(`${constants.SITE_BASE_URL}/pinterest/rss.xml`))).text();
+assert.equal((pathLaunch.match(/<item>/g) || []).length, 5);
+assert.equal(pathLaunch, launch);
+assert.match(pathLaunch, /href="https:\/\/www.getpetvitals.com\/pinterest\/rss.xml"/);
 assert.equal((launch.match(/width="1000" height="1500"/g) || []).length, 5);
 assert.match(launch, /utm_source=pinterest&amp;utm_medium=organic_social/);
 assert.match(launch, /format=pin&amp;v=/);
-assert.doesNotMatch(launch, /&(?!(?:amp|lt|gt|apos|quot);)/);
+assert.doesNotMatch(launch.replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, ""), /&(?!(?:amp|lt|gt|apos|quot);)/);
 assert.match(full, /xmlns:media="http:\/\/search.yahoo.com\/mrss\/"/);
 console.log("PASS RSS: full feed preserved, five launch posts, portrait images, source tagging and valid XML escaping");
 

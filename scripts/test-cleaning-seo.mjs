@@ -161,7 +161,7 @@ for (const [slug, expected] of [
   const compiled = String(await compile(content, { rehypePlugins: [rehypeSlug] }));
   if (slug.startsWith("best")) assert.match(compiled, /two-real-product-examples-the-same-brand-does-not-mean-the-same-job/);
   if (slug === "can-cats-eat-cantaloupe") {
-    assert.equal(data.seo.title, "Can Cats Eat Cantaloupe? Safe Amounts, Rind & Seeds");
+    assert.equal(data.seo.title, "Can Cats Eat Cantaloupe or Melon? Rind & Seed Safety");
     assert.match(data.seo.description, /rockmelon/);
     assert.match(compiled, /can-cats-eat-rockmelon/);
     assert.ok(data.sources.some((source) => source.url === "https://www.apvma.gov.au/crop-groups/fruiting-vegetables-cucurbits"));
@@ -170,7 +170,7 @@ for (const [slug, expected] of [
     assert.equal(data.seo.title, "Can Cats Walk on Floors After Mopping? When to Let Them In");
   }
   if (slug === "disinfectants-safe-for-cats") {
-    assert.equal(data.seo.title, "Disinfectants Safe for Cats: Bleach, Wipes & Safe Use");
+    assert.equal(data.seo.title, "What Disinfectant Is Safe for Cats? Bleach & Wipes");
   }
   assert.doesNotMatch(content, /15\+ seconds|1:1 with water|Allow to sit for 10 minutes|Phenols \(Pine-Sol/);
   console.log(`PASS: ${slug}: MDX compilation, ${expected} exact FAQ matches, metadata and related links`);

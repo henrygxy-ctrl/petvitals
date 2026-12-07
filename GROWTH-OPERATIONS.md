@@ -20,6 +20,8 @@ The authorized brand profile is `https://www.pinterest.com/henrygxy/` (display n
 
 The general RSS remains available at `/blog/rss.xml`. Both include images. The launch feed uses 1000 x 1500 PNGs and `pinterest / organic_social` links. Preserve item GUIDs and check published Pins before changing the launch list. Updating a feed does not guarantee that an existing item will be republished.
 
+On 2026-12-07, the public board actually contained 44 published Pins, including all five launch articles. Actual Pin URLs are recorded in `outputs/pinterest-pin-inventory-2026-12-07.json` in the execution workspace. One inspected Pin linked to the correct article with `utm_source=Pinterest&utm_medium=organic`; include this platform-added attribution when reading GA4. The saved feed had the query parameter, but the published set matched the general feed; the exact platform cause is unverified. Use `/pinterest/rss.xml` for the five-item feed independently of query parameters. The old query URL remains compatible and all GUIDs stay unchanged. Replace the existing feed entry rather than adding a second one. Do not manually republish any of the existing 44 articles.
+
 Prepare a local launch pack with `node scripts/prepare-growth-launch.mjs <output-directory>`; pass a local base URL as the second argument for pre-release verification. This validates all five image sizes and writes matching copy. This prepares files, and does not publish to any social account.
 
 ## Subscription and email
@@ -33,6 +35,24 @@ Brevo welcome workflow 1 (`Welcome message`) is ACTIVE: list 3 entry after confi
 Complete and test sender verification, double opt-in, confirmation redirects, unsubscribe and one welcome email before launching weekly mail. Tax, banking and affiliate-account settings are separate. Never expose API keys in public files or logs. Do not buy lists or contact non-subscribers. Sending is limited to one useful email per week to confirmed, non-unsubscribed contacts, with deduplication and a sending record.
 
 ## Weekly run
+
+### Search click-through review started 2026-12-07
+
+GSC diagnostic baseline, Web search, all countries/devices, 2026-11-08 through 2026-12-05 (28 days):
+
+| Blog slug | Clicks | Impressions | CTR from counts | Average position |
+| --- | ---: | ---: | ---: | ---: |
+| disinfectants-safe-for-cats | 19 | 4,211 | 0.45% | 8.1 |
+| can-cats-eat-tuna | 4 | 3,131 | 0.13% | 11.7 |
+| can-cats-eat-cantaloupe | 1 | 2,354 | 0.04% | 9.6 |
+| is-wisteria-poisonous-to-dogs | 3 | 1,163 | 0.26% | 8.2 |
+| is-wisteria-toxic-to-cats | 3 | 752 | 0.40% | 7.3 |
+
+These five received focused title/description and entry-content improvements. Tuna also had unsupported mechanistic claims and precise feeding cutoffs removed, with current Cornell, WSAVA and veterinarian-written PetMD references. Cantaloupe now names melon/rockmelon queries; wisteria leads to exposure instructions; the disinfectant change is limited to its title after the previous content update. Preserve these changes through the initial observation period unless there is a factual error.
+
+Review on or after 2026-12-21. When finalized data is available, compare 2026-12-07–2026-12-20 with 2026-11-23–2026-12-06, using the same canonical URLs and filters. The 28-day table above is diagnostic context, not an equal-length comparison. Record incomplete dates and defer a final result until processing catches up. Assess clicks, impressions, CTR and position together, then query/device/country changes; do not call a ranking change or one click a proven title effect.
+
+The first weekly draft is `src/content/newsletter/weekly-2026-12-07.html`, subject “Before your cat walks on a freshly mopped floor”. A fresh paginated recipient audit on 2026-12-07 found two list-3 contacts, both owner/test addresses and both SMTP-blocked, leaving zero eligible real confirmed subscribers. No weekly campaign was sent. Keep the draft until a real eligible audience exists, recheck all suppression lists, refresh its content/date, and create only one send record per campaign.
 
 The owner's weekly growth automation runs Mondays at 10:00 Asia/Shanghai. Compare GSC 7-day periods and 28-day results, and check actual GA4 source/download/subscription/affiliate events. Optimize at most two existing evidence-backed articles and prepare at most five Pins. Send or publish only when the relevant brand account is connected and authorized. Record completed work, actual metrics, missing access and the next action; do not invent traffic, registrations, approvals or revenue.
 

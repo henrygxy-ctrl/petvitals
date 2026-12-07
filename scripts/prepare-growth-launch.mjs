@@ -3,7 +3,7 @@ import path from "node:path";
 
 const output = path.resolve(process.argv[2] || "work/growth-launch");
 const base = process.argv[3] || "https://www.getpetvitals.com";
-const response = await fetch(`${base}/blog/rss.xml?channel=pinterest`);
+const response = await fetch(`${base}/pinterest/rss.xml`);
 if (!response.ok) throw new Error(`Feed returned ${response.status}`);
 const feed = await response.text();
 const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => match[1]);

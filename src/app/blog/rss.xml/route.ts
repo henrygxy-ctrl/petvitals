@@ -21,7 +21,8 @@ function escapeXml(value: string) {
 }
 
 export async function GET(request?: Request) {
-  const pinterest = new URL(request?.url || SITE_BASE_URL).searchParams.get("channel") === "pinterest";
+  const url = new URL(request?.url || SITE_BASE_URL);
+  const pinterest = url.pathname === "/pinterest/rss.xml" || url.searchParams.get("channel") === "pinterest";
   const launchSlugs = ["is-vinegar-floor-cleaner-safe-for-pets", "can-cats-walk-on-floors-after-mopping", "disinfectants-safe-for-cats", "pet-insurance-worth-it", "does-pet-insurance-cover-emergency-surgery"];
   const posts = pinterest ? getAllPosts().filter((post) => launchSlugs.includes(post.slug)) : getAllPosts();
   const latestPostDate = posts.reduce<Date | null>((latest, post) => {
@@ -53,7 +54,7 @@ export async function GET(request?: Request) {
     <description>${SITE_DESCRIPTION}</description>
     <language>en-us</language>
     <lastBuildDate>${(latestPostDate ?? new Date("2026-07-11")).toUTCString()}</lastBuildDate>
-    <atom:link href="${SITE_BASE_URL}/blog/rss.xml${pinterest ? "?channel=pinterest" : ""}" rel="self" type="application/rss+xml"/>
+    <atom:link href="${SITE_BASE_URL}${pinterest ? "/pinterest/rss.xml" : "/blog/rss.xml"}" rel="self" type="application/rss+xml"/>
     ${items}
   </channel>
 </rss>`;
