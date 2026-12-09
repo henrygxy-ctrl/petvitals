@@ -97,15 +97,21 @@ export function DownloadResourceCard({ variant }: DownloadResourceCardProps) {
           </div>
         ))}
       </div>
-      {getNewsletterConfig() && <div className="mt-5 border-t pt-4">
+      {getNewsletterConfig() && <div
+        id={`newsletter-signup-${variant}`}
+        tabIndex={-1}
+        className="mt-5 scroll-mt-24 border-t pt-4"
+      >
         <NewsletterSignup
           fallback={false}
           compact
           source={`download_${variant}`}
           interest={interest}
-          title="Get new pet safety checklists"
-          description="Receive future printable checklists and timely pet safety updates tied to this topic."
-          buttonLabel="Send updates"
+          title={variant === "cleaning" ? "Get future cleaning checklists" : "Get new pet safety checklists"}
+          description={variant === "cleaning"
+            ? "The PDF above is free to download without signing up. Join only if you want future cleaning checklists by email."
+            : "Receive future printable checklists and timely pet safety updates tied to this topic."}
+          buttonLabel="Send confirmation email"
         />
       </div>}
     </section>

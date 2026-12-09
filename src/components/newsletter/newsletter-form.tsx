@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { Mail, Loader2, CheckCircle } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -24,15 +24,17 @@ export function NewsletterForm({
   compact = false,
 }: NewsletterFormProps) {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "pending" | "error">("idle");
   const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
   const pathname = usePathname();
+  const submitting = useRef(false);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !consent) return;
+    if (!email.trim() || !consent || submitting.current) return;
 
+    submitting.current = true;
     setStatus("loading");
     setMessage("");
     trackAnalyticsEvent("newsletter_signup_submit", {
@@ -51,21 +53,20 @@ export function NewsletterForm({
           pagePath: pathname,
           consent,
         }),
+        signal: AbortSignal.timeout(15_000),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
 
-      if (res.ok) {
-        setStatus("success");
-        setMessage(data.message || "Check your inbox to confirm your subscription.");
-        setEmail("");
+      if (res.status === 202 && data?.pending === true) {
+        setStatus("pending");
         trackAnalyticsEvent("newsletter_confirmation_sent", {
           source,
           interest,
         });
       } else {
         setStatus("error");
-        setMessage(data.error || "Something went wrong.");
+        setMessage(typeof data?.error === "string" ? data.error : "We could not verify that the email was sent. Check your inbox before trying again.");
         trackAnalyticsEvent("newsletter_signup_error", {
           source,
           interest,
@@ -74,12 +75,14 @@ export function NewsletterForm({
       }
     } catch {
       setStatus("error");
-      setMessage("Network error. Please try again.");
+      setMessage("We could not verify that the email was sent. Check your inbox before trying again.");
       trackAnalyticsEvent("newsletter_signup_error", {
         source,
         interest,
         status_code: "network",
       });
+    } finally {
+      submitting.current = false;
     }
   };
 
@@ -93,13 +96,34 @@ export function NewsletterForm({
         {description}
       </p>
 
-      {status === "success" ? (
-        <div role="status" className={`flex items-center gap-2 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 text-sm ${compact ? "" : "justify-center"}`}>
-          <CheckCircle className="h-4 w-4 shrink-0" />
-          {message}
+      {status === "pending" ? (
+        <div className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300">
+          <div role="status">
+            <p className="flex items-center gap-2 font-semibold">
+              <CheckCircle aria-hidden="true" className="h-4 w-4 shrink-0" />
+              Check your email to confirm
+            </p>
+            <p className="mt-1 break-words">
+              Look for an email from PetVitals at <strong>{email.trim()}</strong>. Open its confirmation link to subscribe.
+            </p>
+            <p className="mt-2">
+              If it does not arrive after a few minutes, look in Updates, Promotions, or Spam.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setEmail("");
+              setConsent(false);
+              setStatus("idle");
+            }}
+            className="mt-1 inline-flex min-h-11 items-center font-medium underline underline-offset-2"
+          >
+            Use a different email address
+          </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-3">
+        <form onSubmit={handleSubmit} aria-busy={status === "loading"} className="space-y-3">
           <div className="flex flex-col gap-2 sm:flex-row">
           <Input
             type="email"
@@ -122,7 +146,10 @@ export function NewsletterForm({
             className="inline-flex min-h-11 items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors disabled:opacity-50 shrink-0"
           >
             {status === "loading" ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <>
+                <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
+                Sending…
+              </>
             ) : (
               buttonLabel
             )}

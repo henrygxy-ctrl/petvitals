@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Download, Search, ShieldCheck } from "lucide-react";
 
+import { getNewsletterConfig } from "@/lib/newsletter";
+
 interface ArticleActionStripProps {
   slug: string;
 }
@@ -14,6 +16,12 @@ const CLEANING_SLUGS = new Set([
   "is-vinegar-floor-cleaner-safe-for-pets",
   "are-essential-oil-cleaners-safe-for-cats",
   "pet-friendly-cleaning-products",
+]);
+
+const FEATURED_CLEANING_SLUGS = new Set([
+  "is-vinegar-floor-cleaner-safe-for-pets",
+  "can-cats-walk-on-floors-after-mopping",
+  "disinfectants-safe-for-cats",
 ]);
 
 const INSURANCE_SLUGS = new Set([
@@ -68,6 +76,7 @@ function getActions(slug: string) {
 
 export function ArticleActionStrip({ slug }: ArticleActionStripProps) {
   const actions = getActions(slug);
+  const showCleaningSignup = FEATURED_CLEANING_SLUGS.has(slug) && !!getNewsletterConfig();
 
   return (
     <section
@@ -105,6 +114,14 @@ export function ArticleActionStrip({ slug }: ArticleActionStripProps) {
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
+          {showCleaningSignup && (
+            <a
+              href="#newsletter-signup-cleaning"
+              className="mt-1 inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-2"
+            >
+              Get future cleaning checklists by email (optional)
+            </a>
+          )}
         </div>
       </div>
     </section>

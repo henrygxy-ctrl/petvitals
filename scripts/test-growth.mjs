@@ -179,6 +179,67 @@ assert.equal((await route.POST(shared.clone())).status, 429);
 console.log("PASS newsletter: invalid input, opt-in, origin, missing config, provider failures, pending-only response and rate limit");
 console.log("PASS newsletter availability: no unconfigured email form, usable fallback, valid server-only config and no exposed credentials");
 
+const signupPage = "/blog/is-vinegar-floor-cleaner-safe-for-pets";
+const states = ["demo@example.test", "idle", "", true];
+const events = [];
+let hookIndex = 0;
+let sent = 0;
+let respond;
+let lastBody;
+const form = load("src/components/newsletter/newsletter-form.tsx", {
+  react: {
+    useState(initial) {
+      const index = hookIndex++;
+      if (!(index in states)) states[index] = initial;
+      return [states[index], (value) => { states[index] = value; }];
+    },
+    useRef: () => inFlight,
+  },
+  "next/navigation": { usePathname: () => signupPage },
+  "@/components/ui/input": { Input: (props) => React.createElement("input", props) },
+  "@/lib/analytics": { trackAnalyticsEvent: (...args) => events.push(args) },
+}, {
+  AbortSignal,
+  fetch(_url, options) {
+    sent++;
+    lastBody = JSON.parse(options.body);
+    return new Promise((done) => { respond = done; });
+  },
+});
+const inFlight = { current: false };
+const renderForm = () => { hookIndex = 0; return form.NewsletterForm({ source: "download_cleaning", interest: "Pet-Safe Cleaning Checklist" }); };
+function findElement(node, predicate) {
+  if (!React.isValidElement(node)) return null;
+  if (predicate(node)) return node;
+  for (const child of React.Children.toArray(node.props.children)) {
+    const match = findElement(child, predicate);
+    if (match) return match;
+  }
+  return null;
+}
+const e = { preventDefault() {} };
+const submit = findElement(renderForm(), (node) => node.type === "form").props.onSubmit;
+const first = submit(e);
+await submit(e);
+assert.equal(sent, 1, "a second submit before re-render must not reach the provider");
+assert.equal(lastBody.pagePath, signupPage);
+respond(new Response(JSON.stringify({ pending: true }), { status: 202 }));
+await first;
+const pending = renderForm();
+assert.match(renderToStaticMarkup(pending), /Check your email to confirm/);
+assert.match(renderToStaticMarkup(pending), /Updates, Promotions, or Spam/);
+assert.ok(!JSON.stringify(events).includes("demo@example.test"));
+findElement(pending, (node) => node.type === "button").props.onClick();
+assert.deepEqual([states[0], states[1], states[3]], ["", "idle", false]);
+Object.assign(states, ["retry@example.test", "idle", "", true]);
+const retry = findElement(renderForm(), (node) => node.type === "form").props.onSubmit(e);
+respond(new Response(JSON.stringify({ pending: false }), { status: 200 }));
+await retry;
+assert.match(renderToStaticMarkup(renderForm()), /could not verify that the email was sent/);
+assert.equal(events.filter(([event]) => event === "newsletter_confirmation_sent").length, 1);
+console.log("PASS newsletter form: duplicate guard, explicit pending, address correction and unexpected success response");
+
+
 assert.match(fs.readFileSync(path.join(root, "src/app/globals.css"), "utf8"), /--font-sans: var\(--font-geist-sans\)/);
 assert.match(fs.readFileSync(path.join(root, "src/content/newsletter/confirm.html"), "utf8"), /href="\{\{ params.DOIurl \}\}"/);
 const welcome = fs.readFileSync(path.join(root, "src/content/newsletter/welcome.html"), "utf8");
