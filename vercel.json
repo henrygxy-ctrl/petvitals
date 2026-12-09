@@ -3,7 +3,8 @@
   "git": {
     "deploymentEnabled": {
       "adsense/editorial-quality": false,
-      "growth/cleaning-newsletter": false
+      "growth/cleaning-newsletter": false,
+      "growth/label-to-action": false
     }
   },
   "buildCommand": "npx prisma generate && next build",

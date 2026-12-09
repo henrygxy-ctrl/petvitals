@@ -23,9 +23,9 @@ export function GoogleAnalytics({ measurementId }: { measurementId: string }) {
       initialized.current = true;
       googleTag("consent", "update", {
         analytics_storage: "granted",
-        ad_storage: "granted",
-        ad_user_data: "granted",
-        ad_personalization: "granted",
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
       });
       googleTag("js", new Date());
       googleTag("config", measurementId);

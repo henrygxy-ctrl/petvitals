@@ -39,6 +39,15 @@ const PUPPY_SLUGS = new Set([
 ]);
 
 function getActions(slug: string) {
+  if (FEATURED_CLEANING_SLUGS.has(slug)) {
+    return {
+      title: "Check the label before cleaning",
+      description: "Choose the surface and job to see which directions to check on your exact product.",
+      primary: { label: "Open the Cleaning Label Guide", href: "/pet-safe-cleaning#cleaning-label-guide" },
+      secondary: null,
+    };
+  }
+
   if (CLEANING_SLUGS.has(slug)) {
     return {
       title: "Choose your next step",
@@ -76,7 +85,8 @@ function getActions(slug: string) {
 
 export function ArticleActionStrip({ slug }: ArticleActionStripProps) {
   const actions = getActions(slug);
-  const showCleaningSignup = FEATURED_CLEANING_SLUGS.has(slug) && !!getNewsletterConfig();
+  const isFeaturedCleaning = FEATURED_CLEANING_SLUGS.has(slug);
+  const showCleaningSignup = isFeaturedCleaning && !!getNewsletterConfig();
 
   return (
     <section
@@ -106,14 +116,25 @@ export function ArticleActionStrip({ slug }: ArticleActionStripProps) {
                 Free cleaning checklist
               </Link>
             )}
-            <Link
-              href={actions.secondary.href}
-              className="inline-flex min-h-11 items-center gap-2 rounded-md border bg-background px-3 py-2 text-sm font-medium hover:bg-muted"
-            >
-              {actions.secondary.label}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            {actions.secondary && (
+              <Link
+                href={actions.secondary.href}
+                className="inline-flex min-h-11 items-center gap-2 rounded-md border bg-background px-3 py-2 text-sm font-medium hover:bg-muted"
+              >
+                {actions.secondary.label}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            )}
           </div>
+          {isFeaturedCleaning && (
+            <p className="mt-3 text-sm leading-relaxed text-foreground">
+              <strong>Already exposed?</strong> Call your veterinarian or an animal poison control service if you
+              suspect poisoning.{" "}
+              <a href="https://www.aspca.org/pet-care/aspca-poison-control" className="font-medium underline underline-offset-2">
+                ASPCA Poison Control (US)
+              </a>
+            </p>
+          )}
           {showCleaningSignup && (
             <a
               href="#newsletter-signup-cleaning"

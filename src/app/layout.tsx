@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { CookieConsent } from "@/components/ui/cookie-consent";
+import { AffiliateAttribution } from "@/components/analytics/affiliate-attribution";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { I18nProvider } from "@/i18n/context";
 import { SITE_NAME, SITE_BASE_URL, SITE_DESCRIPTION } from "@/lib/constants";
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
   verification: {
     other: {
       "p:domain_verify": "290d422434fcbb336677755d3726158b",
+      "google-adsense-account": "ca-pub-7248211571487483",
     },
   },
   keywords: [
@@ -82,7 +84,6 @@ export const metadata: Metadata = {
 };
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-GDWKQMY31K";
-const ADSENSE_PUBLISHER_ID = "ca-pub-7248211571487483";
 
 export default function RootLayout({
   children,
@@ -105,20 +106,8 @@ export default function RootLayout({
         `}</Script>
         <link rel="manifest" href="/manifest.json" />
 
-        {/* Impact.com affiliate tracking */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A7440910-bb49-4579-9324-4620bd64fb791.js','script','impactStat',document,window);impactStat('transformLinks');impactStat('trackImpression');`,
-          }}
-        />
       </head>
       <body className="min-h-full flex flex-col">
-        {/* AdSense stays on main thread — Partytown breaks ad serving */}
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7248211571487483"
-          crossOrigin="anonymous"
-        ></script>
         <I18nProvider>
           <TooltipProvider>
             {children}
@@ -127,6 +116,7 @@ export default function RootLayout({
         </I18nProvider>
         <CookieConsent />
         <GoogleAnalytics measurementId={GA_MEASUREMENT_ID} />
+        <AffiliateAttribution />
       </body>
     </html>
   );

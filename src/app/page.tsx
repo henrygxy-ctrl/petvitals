@@ -102,7 +102,7 @@ export default function Home() {
                 </div>
                 <h3 className="font-semibold mb-2">Search or Calculate</h3>
                 <p className="text-sm text-muted-foreground">
-                  Check if a food or plant is toxic, calculate your pet's daily calorie needs, or track your pet's weight over time.
+                  Check if a food or plant is toxic, calculate your pet&apos;s daily calorie needs, or track your pet&apos;s weight over time.
                 </p>
               </div>
               <div className="text-center">
@@ -120,7 +120,7 @@ export default function Home() {
                 </div>
                 <h3 className="font-semibold mb-2">Take Action</h3>
                 <p className="text-sm text-muted-foreground">
-                  Know what to do next — whether it's an emergency vet visit or just adjusting your pet's portion sizes.
+                  Know what to do next — whether it&apos;s an emergency vet visit or just adjusting your pet&apos;s portion sizes.
                 </p>
               </div>
             </div>
@@ -137,6 +137,12 @@ export default function Home() {
               <p className="mt-2 max-w-2xl text-muted-foreground">
                 Start with a topic hub when you need a complete path: quick answers, tools, calculators, checklists, and related guides.
               </p>
+              <Link
+                href="/pet-safe-cleaning#cleaning-label-guide"
+                className="mt-2 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                Check a cleaning label for your floor, bowls, or litter box
+              </Link>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {topicHubs.map((hub) => (

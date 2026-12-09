@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { TopicHubPage } from "@/components/hubs/topic-hub-page";
 import { CleaningSafetyInfographic } from "@/components/infographics/topic-infographics";
 import { DownloadResourceCard } from "@/components/downloads/resource-card";
+import { CleaningLabelGuide } from "@/components/tools/cleaning-label-guide";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/constants";
 
 export const metadata: Metadata = {
@@ -60,14 +61,17 @@ export default function PetSafeCleaningHubPage() {
       canonicalPath="/pet-safe-cleaning"
       title="Pet-Safe and Pet-Friendly Cleaning Products for Dogs and Cats"
       intro="Choose a cleaner for the job, build a cat-home routine, or check disinfection and floor re-entry directions. If exposure has already happened, contact your veterinarian or animal poison control promptly; do not wait for symptoms."
-      primaryCta={{ title: "Compare pet-safe cleaners", href: "/blog/best-pet-safe-cleaning-products", description: "Check bleach, vinegar, essential oils, phenols, and safer alternatives." }}
+      primaryCta={{ title: "Open the Cleaning Label Guide", href: "#cleaning-label-guide", description: "Choose a surface and task to see what to look for on the exact product label." }}
       secondaryCta={{ title: "Search cleaner toxicity", href: "/toxicity/category/household", description: "Search household toxicity records." }}
       highlights={[
         { value: "Label", label: "Access rule", note: "Complete required contact time, rinsing, ventilation, and drying before pets return." },
         { value: "Cats", label: "Extra caution", note: "Cats groom residue from paws and fur." },
         { value: "Low residue", label: "Best default", note: "Use mild, unscented cleaners, ventilation, and label directions." },
       ]}
-      infographic={<CleaningSafetyInfographic />}
+      infographic={<>
+        <CleaningLabelGuide />
+        <CleaningSafetyInfographic />
+      </>}
       image={{
         src: "/images/editorial/pets-separated-during-floor-cleaning.webp",
         alt: "A dog and cat behind a closed glass door while a person mops the adjoining room",

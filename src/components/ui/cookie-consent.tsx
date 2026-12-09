@@ -25,9 +25,12 @@ export function CookieConsent() {
   }
 
   function acceptEssential() {
+    const wasEnabled = localStorage.getItem(COOKIE_CONSENT_KEY) === 'all';
     localStorage.setItem(COOKIE_CONSENT_KEY, 'essential');
     updateAnalyticsConsent();
-    setVisible(false);
+    // Reload on withdrawal so already-loaded optional vendor scripts no longer run.
+    if (wasEnabled) window.location.reload();
+    else setVisible(false);
   }
 
   if (!visible) return (
@@ -44,10 +47,9 @@ export function CookieConsent() {
             <div className="flex-1 min-w-0">
               <h3 className="font-semibold text-sm mb-1">Cookie Consent</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                We use cookies to analyze site traffic and serve personalized ads
-                via Google AdSense. By clicking &ldquo;Accept All,&rdquo; you consent
-                to our use of cookies. You may choose &ldquo;Essential Only&rdquo;
-                to decline non-essential cookies.{' '}
+                Choose &ldquo;Accept All&rdquo; to allow optional analytics and partner-link
+                measurement, or &ldquo;Essential Only&rdquo; to decline. Your
+                choice does not affect newsletter signup or free downloads.{' '}
                 <Link href="/privacy" className="underline hover:text-foreground">
                   Privacy Policy
                 </Link>

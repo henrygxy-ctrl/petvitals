@@ -77,6 +77,22 @@ const featuredSafetyLinks: Record<string, { id: string; reason: string }[]> = {
 };
 
 const targetedToxicityMeta: Record<string, { title: string; description: string }> = {
+  lilies: {
+    title: "True Lilies and Daylilies: Urgent Cat Poisoning Risk",
+    description: "True lilies and daylilies can cause kidney failure in cats. Call an emergency vet after possible exposure. Other plants called lilies carry different risks.",
+  },
+  xylitol: {
+    title: "Xylitol Poisoning in Dogs: What About Cats?",
+    description: "Xylitol is an emergency risk for dogs. Cats are not known to react in the same way; check the full product label with your vet.",
+  },
+  grapes: {
+    title: "Grapes and Raisins: Poisoning Risk for Dogs and Cats",
+    description: "Grapes and raisins can cause kidney injury in dogs. Evidence in cats is limited. Call a vet or pet poison control after suspected ingestion.",
+  },
+  "flea-meds-cat": {
+    title: "Permethrin Flea Products for Dogs: Poisoning Risk for Cats",
+    description: "Dog flea products containing permethrin can severely poison cats. If your cat may have been exposed, call a vet or pet poison control right away.",
+  },
   "nail-polish-remover": {
     title: "Nail Polish Remover & Pets: Spills, Licks and What to Do",
     description: "Pet licked nail polish remover or acetone? Call a vet with the label. Learn first steps for spills and fumes, warning signs, and what not to do.",
@@ -506,6 +522,7 @@ function buildPetVerdictTitle(item: ToxicityItem) {
 }
 
 function safetyAnswer(item: ToxicityItem, pet: "dogs" | "cats") {
+  if (item.petNotes?.[pet]) return item.petNotes[pet].answer;
   const isSafe = isSafeForPet(item, pet);
   const petLabel = pet === "dogs" ? "dogs" : "cats";
 
@@ -526,6 +543,7 @@ function petSafetyQuestion(item: ToxicityItem, pet: "dogs" | "cats") {
   const petLabel = pet === "dogs" ? "dogs" : "cats";
   const isSafe = isSafeForPet(item, pet);
 
+  if (item.petNotes?.[pet]) return `What is the risk of ${item.name} for ${petLabel}?`;
   if (isSafe) return `Is ${item.name} safe for ${petLabel}?`;
   if (item.riskLevel === "caution") return `Can ${petLabel} have ${item.name}?`;
   if (pet === "dogs") return `Is ${item.name} poisonous to dogs?`;
@@ -623,6 +641,7 @@ function buildToxicityFaq(item: ToxicityItem) {
 }
 
 function quickPetVerdict(item: ToxicityItem, pet: "dogs" | "cats") {
+  if (item.petNotes?.[pet]) return item.petNotes[pet].label;
   const isSafe = isSafeForPet(item, pet);
   if (isSafe && item.riskLevel === "safe") return "Generally safe";
   if (item.riskLevel === "caution") return "Use caution";
@@ -645,6 +664,7 @@ function quickToxicityQuestion(item: ToxicityItem, pet: "dogs" | "cats") {
 }
 
 function quickToxicityAnswer(item: ToxicityItem, pet: "dogs" | "cats") {
+  if (item.petNotes?.[pet]) return item.petNotes[pet].answer;
   const isSafe = isSafeForPet(item, pet);
   const petLabel = pet === "dogs" ? "dogs" : "cats";
 
@@ -671,7 +691,7 @@ function quickToxicityAnswer(item: ToxicityItem, pet: "dogs" | "cats") {
 
 function quickUrgencyAnswer(item: ToxicityItem) {
   if (item.riskLevel === "danger") {
-    return `Urgent: ${item.name} can be a serious poisoning risk. Do not wait for symptoms if your pet had a meaningful exposure.`;
+    return `Urgent: ${item.name} can be a serious poisoning risk. Do not wait for symptoms after a suspected exposure.`;
   }
 
   if (item.riskLevel === "toxic") {
@@ -686,6 +706,8 @@ function quickUrgencyAnswer(item: ToxicityItem) {
 }
 
 function petSafetyBadgeLabel(item: ToxicityItem, pet: "Dogs" | "Cats", isSafe: boolean) {
+  const note = item.petNotes?.[pet === "Dogs" ? "dogs" : "cats"];
+  if (note) return `${pet}: ${note.label}`;
   if (item.riskLevel === "caution") {
     return isSafe ? `Use Caution for ${pet}` : `Not Recommended for ${pet}`;
   }
@@ -693,8 +715,8 @@ function petSafetyBadgeLabel(item: ToxicityItem, pet: "Dogs" | "Cats", isSafe: b
   return isSafe ? `Safe for ${pet}` : `Unsafe for ${pet}`;
 }
 
-function petSafetyBadgeClass(item: ToxicityItem, isSafe: boolean) {
-  if (item.riskLevel === "caution") {
+function petSafetyBadgeClass(item: ToxicityItem, pet: "dogs" | "cats", isSafe: boolean) {
+  if (item.petNotes?.[pet] || item.riskLevel === "caution") {
     return "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400";
   }
 
@@ -703,8 +725,8 @@ function petSafetyBadgeClass(item: ToxicityItem, isSafe: boolean) {
     : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400";
 }
 
-function petSafetyTone(item: ToxicityItem, isSafe: boolean): "safe" | "caution" | "danger" {
-  if (item.riskLevel === "caution") return "caution";
+function petSafetyTone(item: ToxicityItem, pet: "dogs" | "cats", isSafe: boolean): "safe" | "caution" | "danger" {
+  if (item.petNotes?.[pet] || item.riskLevel === "caution") return "caution";
   return isSafe ? "safe" : "danger";
 }
 
@@ -885,13 +907,13 @@ export default async function ToxicityItemPage({
                   {/* Pet safety badges */}
                   <div className="flex flex-wrap gap-3 mt-3">
                     <div
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${petSafetyBadgeClass(item, dogIsSafe)}`}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${petSafetyBadgeClass(item, "dogs", dogIsSafe)}`}
                     >
                       <Dog className="h-3.5 w-3.5" />
                       {petSafetyBadgeLabel(item, "Dogs", dogIsSafe)}
                     </div>
                     <div
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${petSafetyBadgeClass(item, catIsSafe)}`}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${petSafetyBadgeClass(item, "cats", catIsSafe)}`}
                     >
                       <Cat className="h-3.5 w-3.5" />
                       {petSafetyBadgeLabel(item, "Cats", catIsSafe)}
@@ -982,12 +1004,12 @@ export default async function ToxicityItemPage({
               <QuickSafetyFact
                 label="Dogs"
                 value={quickPetVerdict(item, "dogs")}
-                tone={petSafetyTone(item, dogIsSafe)}
+                tone={petSafetyTone(item, "dogs", dogIsSafe)}
               />
               <QuickSafetyFact
                 label="Cats"
                 value={quickPetVerdict(item, "cats")}
-                tone={petSafetyTone(item, catIsSafe)}
+                tone={petSafetyTone(item, "cats", catIsSafe)}
               />
               <QuickSafetyFact
                 label="Risk level"

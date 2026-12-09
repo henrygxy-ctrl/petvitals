@@ -119,9 +119,9 @@ export function updateAnalyticsConsent() {
   if (state === "denied") clearAiReferral();
   googleTag("consent", "update", {
     analytics_storage: state,
-    ad_storage: state,
-    ad_user_data: state,
-    ad_personalization: state,
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
   });
   window.dispatchEvent(new Event(ANALYTICS_CONSENT_EVENT));
 }
