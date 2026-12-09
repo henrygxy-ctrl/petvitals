@@ -37,7 +37,6 @@ export interface InsurancePartner {
   tagline: string;
   url: string;
   isAffiliate: boolean;
-  rating: number;
   highlights: string[];
   bestFor: string;
 }
@@ -80,7 +79,6 @@ export const INSURANCE_PARTNERS: InsurancePartner[] = [
     tagline: "Fast claims, AI-powered, starting at $10/mo",
     url: insuranceUrl("NEXT_PUBLIC_AFFILIATE_LEMONADE_URL", "https://www.lemonade.com/pet"),
     isAffiliate: hasEnv("NEXT_PUBLIC_AFFILIATE_LEMONADE_URL"),
-    rating: 4.5,
     highlights: ["Claims paid in seconds", "Preventive care add-on", "Giveback program"],
     bestFor: "Tech-savvy pet parents who want fast digital claims",
   },
@@ -89,8 +87,7 @@ export const INSURANCE_PARTNERS: InsurancePartner[] = [
     tagline: "No annual or lifetime payout caps",
     url: insuranceUrl("NEXT_PUBLIC_AFFILIATE_HEALTHYPAWS_URL", "https://www.healthypawspetinsurance.com/"),
     isAffiliate: hasEnv("NEXT_PUBLIC_AFFILIATE_HEALTHYPAWS_URL"),
-    rating: 4.5,
-    highlights: ["Unlimited annual payouts", "Covers hereditary conditions", "Most vet-reviewed"],
+    highlights: ["Unlimited annual payouts", "Covers hereditary conditions"],
     bestFor: "Pets prone to hereditary or chronic conditions",
   },
   {
@@ -98,7 +95,6 @@ export const INSURANCE_PARTNERS: InsurancePartner[] = [
     tagline: "Wellness rewards + diminishing deductible",
     url: insuranceUrl("NEXT_PUBLIC_AFFILIATE_EMBRACE_URL", "https://www.embracepetinsurance.com/"),
     isAffiliate: hasEnv("NEXT_PUBLIC_AFFILIATE_EMBRACE_URL"),
-    rating: 4,
     highlights: ["Wellness Rewards program", "Diminishing deductible", "Covers exam fees"],
     bestFor: "Comprehensive coverage with preventive care",
   },
@@ -107,7 +103,6 @@ export const INSURANCE_PARTNERS: InsurancePartner[] = [
     tagline: "Customizable deductibles & reimbursement",
     url: insuranceUrl("NEXT_PUBLIC_AFFILIATE_SPOT_URL", "https://spotpetinsurance.com/"),
     isAffiliate: hasEnv("NEXT_PUBLIC_AFFILIATE_SPOT_URL"),
-    rating: 4,
     highlights: ["$100-$1,000 deductible range", "70%-90% reimbursement", "No upper age limit"],
     bestFor: "Budget flexibility and senior pets",
   },
@@ -116,7 +111,6 @@ export const INSURANCE_PARTNERS: InsurancePartner[] = [
     tagline: "Pays vets directly, 90% coverage",
     url: insuranceUrl("NEXT_PUBLIC_AFFILIATE_TRUPANION_URL", "https://trupanion.com/"),
     isAffiliate: hasEnv("NEXT_PUBLIC_AFFILIATE_TRUPANION_URL"),
-    rating: 4,
     highlights: ["Direct vet payment", "No payout limits", "Per-condition deductible"],
     bestFor: "Pet parents who can't float large upfront vet bills",
   },

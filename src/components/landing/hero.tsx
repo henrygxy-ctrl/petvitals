@@ -32,8 +32,8 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="flex justify-center gap-6 mb-8 text-xs text-muted-foreground">
-          <span>{String.fromCodePoint(0x1f43e)} Vet-approved data</span>
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-8 text-xs text-muted-foreground">
+          <span>{String.fromCodePoint(0x1f43e)} Published veterinary sources</span>
           <span>{String.fromCodePoint(0x1f52c)} Science-based</span>
           <span>{String.fromCodePoint(0x1f1fa,0x1f1f8)} US pet database</span>
         </div>

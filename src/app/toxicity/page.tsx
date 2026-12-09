@@ -453,7 +453,7 @@ export default function ToxicityPage() {
                 <div>
                   <h3 className="font-semibold">Know what&apos;s safe? Now figure out how much to feed.</h3>
                   <p className="text-sm text-muted-foreground mt-1">
-                    Use our free Feeding Calculator to find your pet&apos;s exact daily calorie needs based on weight, age, and activity level.
+                    Use our free Feeding Calculator to estimate your pet&apos;s daily calorie needs based on weight, body condition, and activity level.
                   </p>
                   <Link href="/feeding-calculator" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline mt-2">
                     Try the Feeding Calculator &rarr;

@@ -6,18 +6,19 @@ import { AdUnit } from "@/components/ads/AdUnit";
 import { ProductRecommendationCard } from "@/components/affiliate/product-rec-card";
 import { InsuranceCtaBanner } from "@/components/affiliate/insurance-cta";
 import { getProductRecommendations } from "@/lib/affiliate";
+import { calculateFeeding } from "@/lib/feeding-calculator";
 import { JsonLdFAQ, JsonLdBreadcrumb } from "@/components/seo/json-ld";
 import { ArrowLeft, Search } from "lucide-react";
 
 export const metadata: Metadata = {
   title: `Dog & Cat Feeding Calculator by Weight | Free Portion Guide | ${SITE_NAME}`,
   description:
-    "Calculate exactly how much to feed your dog or cat based on weight, age, activity level, and body condition. Free, no sign-up required. Veterinary-standard RER & MER formulas.",
+    "Estimate daily calories and portions from weight, activity, and body condition. Includes a worked example. Free, no sign-up required.",
   alternates: { canonical: `${SITE_BASE_URL}/feeding-calculator` },
   openGraph: {
     title: `Free Dog Feeding Calculator by Weight | ${SITE_NAME}`,
     description:
-      "Veterinary-standard daily calorie & portion calculator. Enter your pet's weight, age, and activity level for an instant feeding plan.",
+      "Estimate daily calories and portions for dogs and cats. See how weight, activity, and body condition affect the result.",
     url: `${SITE_BASE_URL}/feeding-calculator`,
     siteName: SITE_NAME,
     type: "website",
@@ -25,11 +26,19 @@ export const metadata: Metadata = {
   },
 };
 
+const workedExample = calculateFeeding({
+  weightLbs: 10 * 2.205,
+  species: "dog",
+  isNeutered: true,
+  activityLevel: "moderate",
+  bcsScore: 5,
+});
+
 const faqQuestions = [
   {
     question: "How do I calculate how much to feed my dog by weight?",
     answer:
-      "Use the Resting Energy Requirement (RER) formula: 70 x (weight in kg)^0.75. Then multiply by a life-stage factor for Maintenance Energy Requirement (MER). For example, a neutered adult dog: MER = RER x 1.6. Our calculator above does this automatically — just enter your dog's weight.",
+      "Use the Resting Energy Requirement (RER) formula: 70 x (weight in kg)^0.75. Then multiply by a life-stage factor for Maintenance Energy Requirement (MER). In this calculator, a neutered adult dog with moderate activity and a body condition score of 5/9 uses a 1.6 multiplier. Other settings can change the estimate.",
   },
   {
     question: "What is the RER formula for dogs?",
@@ -39,7 +48,7 @@ const faqQuestions = [
   {
     question: "How many calories does my dog need per day?",
     answer:
-      "It depends on weight, age, activity level, and whether your dog is neutered. A 10 kg (22 lb) neutered adult dog needs approximately 470 kcal/day. A 30 kg (66 lb) active intact dog needs around 1,250 kcal/day. Use the calculator above for your dog's specific numbers.",
+      `To reproduce this example, enter 10 kg and choose Dog, Yes for spayed/neutered, Moderate activity, and a body condition score of 5/9. The calculator shows a resting estimate of ${workedExample.rer} kcal/day and a maintenance estimate of ${workedExample.mer} kcal/day. This is a starting estimate for a healthy adult, not a feeding prescription.`,
   },
   {
     question: "Is this calculator free?",
