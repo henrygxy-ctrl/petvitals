@@ -1,6 +1,11 @@
 {
   "framework": "nextjs",
-  "git": { "deploymentEnabled": { "adsense/editorial-quality": false } },
+  "git": {
+    "deploymentEnabled": {
+      "adsense/editorial-quality": false,
+      "growth/cleaning-newsletter": false
+    }
+  },
   "buildCommand": "npx prisma generate && next build",
   "outputDirectory": ".next",
   "installCommand": "npm install",
