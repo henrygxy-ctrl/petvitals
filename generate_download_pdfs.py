@@ -190,6 +190,13 @@ def cleaning_checklist(path):
     c = canvas.Canvas(str(path), pagesize=letter)
     header(c, "Pet-Safe Cleaning Checklist", "Use this before mopping, disinfecting, or cleaning pet-contact surfaces.")
     y = PAGE_H - 1.25 * inch
+    draw_note_box(
+        c,
+        y + 0.15 * inch,
+        "Possible cleaner exposure? Call your veterinarian or animal poison control now.",
+        "Do not wait for symptoms or finish this checklist. Keep the product label handy only if doing so will not delay the call.",
+    )
+    y -= 0.95 * inch
     y = section_title(c, "Before cleaning", y)
     for item in [
         "Move dogs and cats to another room before spraying, mopping, or disinfecting.",
@@ -199,9 +206,9 @@ def cleaning_checklist(path):
     ]:
         y = draw_checkbox(c, MARGIN + 0.1 * inch, y, item, PAGE_W - 2 * MARGIN - 0.2 * inch) - 0.08 * inch
 
-    y = section_title(c, "Choose the lower-residue option", y - 0.05 * inch)
+    y = section_title(c, "Match the product to the surface and task", y - 0.05 * inch)
     for item in [
-        "Routine sealed floors: steam if floor-compatible, or a tiny amount of mild unscented soap.",
+        "Floors: check the exact finish and flooring maker's care guide against the product label. If unsure, stop and ask the maker.",
         "Urine, vomit, or stool: enzymatic pet accident cleaner used as directed.",
         "Cat homes: avoid essential oils, phenols, pine-oil cleaners, ammonia, strong fragrance, and wet residue.",
         "Disinfecting: use only when needed, complete contact time, ventilate, rinse if required, and dry fully.",
@@ -212,17 +219,11 @@ def cleaning_checklist(path):
     for item in [
         "Surfaces are fully dry, not sticky, slippery, strongly scented, or visibly wet.",
         "Bowls, toys, litter boxes, and feeding areas are rinsed when the label requires it.",
-        "Windows or ventilation are used until strong odor is gone.",
+        "All label directions for ventilation and pet access are met. A dry surface alone is not enough.",
         "Cleaner bottles, wipes, pods, and buckets are secured behind closed doors.",
     ]:
         y = draw_checkbox(c, MARGIN + 0.1 * inch, y, item, PAGE_W - 2 * MARGIN - 0.2 * inch) - 0.08 * inch
 
-    draw_note_box(
-        c,
-        y - 0.1 * inch,
-        "Exposure rule",
-        "If a pet licks a wet cleaner, walks through chemicals and grooms, vomits, drools, coughs, trembles, seems weak, or has skin or eye irritation, save the product label and call a veterinarian or poison hotline.",
-    )
     footer(c, path)
     c.save()
 

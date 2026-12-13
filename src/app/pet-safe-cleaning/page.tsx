@@ -95,8 +95,8 @@ export default function PetSafeCleaningHubPage() {
           description: "Ingredient cautions and next steps for individual cleaning problems.",
           links: [
             { title: "What Does Pet-Friendly Mean?", href: "/blog/pet-friendly-cleaning-products", description: "Check marketing claims against the exact product directions." },
-            { title: "Disinfectants Safe for Cats", href: "/blog/disinfectants-safe-for-cats", description: "Cat-specific disinfectant rules for floors, bowls, litter boxes, and counters." },
-            { title: "Pet-Safe Floor Cleaner", href: "/blog/pet-safe-floor-cleaners-dogs-cats", description: "Compare steam, diluted soap, vinegar, enzymatic cleaners, and disinfectant residue." },
+            { title: "How to Clean a Litter Box", href: "/blog/cat-friendly-cleaning-products#how-to-clean-a-cat-litter-box", description: "Separate daily scooping from washing and occasional disinfection." },
+            { title: "How to Clean Food and Water Bowls", href: "/pet-safe-cleaning?surface=bowl#cleaning-label-guide", description: "Check food-contact directions and rinsing requirements for your bowl." },
             { title: "Vinegar Floor Cleaner and Pets", href: "/blog/is-vinegar-floor-cleaner-safe-for-pets", description: "When diluted vinegar is reasonable, when to avoid it, and better urine cleaner choices." },
             { title: "Essential-Oil Cleaners and Cats", href: "/blog/are-essential-oil-cleaners-safe-for-cats", description: "Avoid risky oil residues, diffusers, and strong natural fragrance around cats." },
             { title: "Poisoning Symptoms After Cleaner Exposure", href: "/toxicity/symptoms", description: "Look up vomiting, drooling, tremors, coughing, and other warning signs." },

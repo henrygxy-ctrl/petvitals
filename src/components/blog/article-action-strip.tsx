@@ -43,7 +43,12 @@ function getActions(slug: string) {
     return {
       title: "Check the label before cleaning",
       description: "Choose the surface and job to see which directions to check on your exact product.",
-      primary: { label: "Open the Cleaning Label Guide", href: "/pet-safe-cleaning#cleaning-label-guide" },
+      primary: {
+        label: "Open the Cleaning Label Guide",
+        href: slug === "disinfectants-safe-for-cats"
+          ? "/pet-safe-cleaning?job=disinfect#cleaning-label-guide"
+          : "/pet-safe-cleaning#cleaning-label-guide",
+      },
       secondary: null,
     };
   }

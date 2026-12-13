@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 
 import {
   getCleaningLabelGuidance,
@@ -26,10 +27,6 @@ const textLink =
   "rounded-sm font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export function CleaningLabelGuide() {
-  const [surface, setSurface] = useState<CleaningSurface>("floor");
-  const [job, setJob] = useState<CleaningJob>("routine");
-  const guidance = getCleaningLabelGuidance(surface, job);
-
   return (
     <section
       id="cleaning-label-guide"
@@ -57,6 +54,47 @@ export function CleaningLabelGuide() {
         </a>
       </aside>
 
+      <Suspense
+        fallback={
+          <div className="mt-5 rounded-lg border bg-background p-4 text-sm">
+            <h3 className="font-semibold">Before you use a cleaner</h3>
+            <p>Check that the exact label covers your surface and task. Look for dilution, contact time,
+              rinsing, ventilation and pet access instructions. If directions are unclear, pause and ask the manufacturer.</p>
+            <noscript>Enable JavaScript for surface-specific checks, or use the free checklist below.</noscript>
+          </div>
+        }
+      >
+        <CleaningChoices />
+      </Suspense>
+
+      <a href="#download-resource-cleaning" className={`mt-3 inline-flex min-h-11 items-center text-sm text-primary ${textLink}`}>
+        Get the free printable cleaning checklist (no signup)
+      </a>
+    </section>
+  );
+}
+
+function CleaningChoices() {
+  const params = useSearchParams();
+  const surfaceValues = params.getAll("surface");
+  const jobValues = params.getAll("job");
+  // Old links open routine floor care. Never guess a surface from a task alone.
+  const job = jobs.find(({ value }) => jobValues.length === 1 && value === jobValues[0])?.value ?? "routine";
+  const surface = surfaces.find(({ value }) => surfaceValues.length === 1 && value === surfaceValues[0])?.value
+    ?? (job === "disinfect" ? "" : "floor");
+  const guidance = surface && job ? getCleaningLabelGuidance(surface, job) : null;
+
+  function update(nextSurface: CleaningSurface | "", nextJob: CleaningJob) {
+    const url = new URL(window.location.href);
+    if (nextSurface) url.searchParams.set("surface", nextSurface);
+    else url.searchParams.delete("surface");
+    url.searchParams.set("job", nextJob);
+    url.hash = "cleaning-label-guide";
+    window.history.replaceState(null, "", url);
+  }
+
+  return (
+    <>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <label className="block min-w-0 text-sm font-semibold">
           What are you cleaning?
@@ -65,9 +103,10 @@ export function CleaningLabelGuide() {
             value={surface}
             onChange={(event) => {
               const selected = surfaces.find(({ value }) => value === event.target.value);
-              if (selected) setSurface(selected.value);
+              if (selected) update(selected.value, job);
             }}
           >
+            {!surface && <option disabled value="">Choose a surface</option>}
             {surfaces.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
           </select>
         </label>
@@ -78,7 +117,7 @@ export function CleaningLabelGuide() {
             value={job}
             onChange={(event) => {
               const selected = jobs.find(({ value }) => value === event.target.value);
-              if (selected) setJob(selected.value);
+              if (selected) update(surface, selected.value);
             }}
           >
             {jobs.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
@@ -86,19 +125,23 @@ export function CleaningLabelGuide() {
         </label>
       </div>
 
-      <div className="mt-5 rounded-lg border bg-background p-4" aria-labelledby="cleaning-label-result-heading">
-        <h3 id="cleaning-label-result-heading" className="text-base font-semibold">
-          What to check: <span aria-live="polite" aria-atomic="true">{guidance.title}</span>
-        </h3>
-        <ol className="mt-2 list-decimal space-y-2 ps-5 text-sm leading-relaxed">
-          {guidance.steps.map((step) => <li key={step}>{step}</li>)}
-        </ol>
-        <p className="mt-4 border-t pt-3 text-sm leading-relaxed">
-          <strong>Missing or unclear directions?</strong> {guidance.unknown}
-        </p>
-      </div>
+      {!guidance ? (
+        <p role="status" className="mt-5 text-sm">Choose a surface and task to see the label checks.</p>
+      ) : (
+        <div className="mt-5 rounded-lg border bg-background p-4" aria-labelledby="cleaning-label-result-heading">
+          <h3 id="cleaning-label-result-heading" className="text-base font-semibold">
+            What to check: <span aria-live="polite" aria-atomic="true">{guidance.title}</span>
+          </h3>
+          <ol className="mt-2 list-decimal space-y-2 ps-5 text-sm leading-relaxed">
+            {guidance.steps.map((step) => <li key={step}>{step}</li>)}
+          </ol>
+          <p className="mt-4 border-t pt-3 text-sm leading-relaxed">
+            <strong>Missing or unclear directions?</strong> {guidance.unknown}
+          </p>
+        </div>
+      )}
 
-      {guidance.cards.length > 0 && (
+      {guidance && guidance.cards.length > 0 && (
         <div className="mt-5">
           <h3 className="text-base font-semibold">Worked examples</h3>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -124,10 +167,6 @@ export function CleaningLabelGuide() {
           </div>
         </div>
       )}
-
-      <a href="#download-resource-cleaning" className={`mt-3 inline-flex min-h-11 items-center text-sm text-primary ${textLink}`}>
-        Get the free printable cleaning checklist (no signup)
-      </a>
-    </section>
+    </>
   );
 }
