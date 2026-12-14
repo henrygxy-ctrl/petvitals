@@ -1,4 +1,8 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { auditNewsletterFunnel, summarizeNewsletterContacts } from "./newsletter-funnel-audit.mjs";
 
 const confirmed = (email, page = "/blog/example") => ({ email, attributes: { "DOUBLE_OPT-IN": "1", SIGNUP_PAGE: page } });
@@ -46,4 +50,24 @@ try {
   console.log("PASS newsletter audit: all contact/block pages read; failed lookups do not produce zero-count success");
 } finally {
   globalThis.fetch = originalFetch;
+}
+
+const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "petvitals-audit-"));
+const linkedRoot = path.join(temporary, "repo");
+try {
+  fs.symlinkSync(path.resolve(import.meta.dirname, ".."), linkedRoot, "junction");
+  const cli = spawnSync(process.execPath, [path.join(linkedRoot, "scripts/newsletter-funnel-audit.mjs")], {
+    cwd: linkedRoot,
+    env: { ...process.env, BREVO_API_KEY: " " },
+    encoding: "utf8",
+  });
+  assert.notEqual(cli.status, 0, "An aliased CLI path must execute configuration validation");
+  assert.match(cli.stderr, /Brevo configuration is missing or invalid/);
+  console.log("PASS newsletter CLI: junction/symlink invocation executes instead of silently skipping the audit");
+} finally {
+  if (fs.existsSync(linkedRoot)) {
+    if (process.platform === "win32") fs.rmdirSync(linkedRoot);
+    else fs.unlinkSync(linkedRoot);
+  }
+  fs.rmdirSync(temporary);
 }

@@ -1,4 +1,4 @@
-import path from "node:path";
+import { realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 export function summarizeNewsletterContacts(contacts, blocks) {
@@ -56,7 +56,7 @@ export async function auditNewsletterFunnel(apiKey, listId) {
   };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { default: nextEnv } = await import("@next/env");
   nextEnv.loadEnvConfig(process.cwd());
   const apiKey = process.env.BREVO_API_KEY?.trim();
