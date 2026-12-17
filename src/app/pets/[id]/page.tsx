@@ -74,6 +74,8 @@ export default function PetDetailPage() {
   const [logs, setLogs] = useState<WeightLog[]>([]);
   const [newWeight, setNewWeight] = useState("");
   const [newBcs, setNewBcs] = useState(5);
+  const [savingWeight, setSavingWeight] = useState(false);
+  const [weightError, setWeightError] = useState("");
   const [copied, setCopied] = useState(false);
 
   const petId = params.id as string;
@@ -94,14 +96,28 @@ export default function PetDetailPage() {
   useEffect(() => { loadData(); }, [petId]);
 
   const addWeight = async () => {
-    if (!newWeight) return;
-    await fetch("/api/pets/" + petId + "/weight", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ weightLbs: newWeight, bcsScore: newBcs }),
-    });
-    setNewWeight("");
-    loadData();
+    if (!newWeight || savingWeight) return;
+    setWeightError("");
+    setSavingWeight(true);
+    try {
+      const response = await fetch("/api/pets/" + petId + "/weight", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ weightLbs: newWeight, bcsScore: newBcs }),
+      });
+      if (!response.ok) {
+        setWeightError(response.status === 400 ? "Enter a valid weight greater than zero." : "Weight was not saved. Please try again.");
+        return;
+      }
+      const { log }: { log: WeightLog } = await response.json();
+      setLogs((current) => [...current, log].sort((a, b) => Date.parse(a.date) - Date.parse(b.date)));
+      setPet((current: Record<string, unknown>) => ({ ...current, weightLbs: log.weightLbs }));
+      setNewWeight("");
+    } catch {
+      setWeightError("Could not confirm the save. Check your weight history before retrying.");
+    } finally {
+      setSavingWeight(false);
+    }
   };
 
   const handleShare = () => {
@@ -209,13 +225,14 @@ export default function PetDetailPage() {
             <div className="flex items-end gap-3">
               <div className="flex-1 space-y-1">
                 <Label>Weight (lbs)</Label>
-                <Input type="number" step="0.1" value={newWeight} onChange={(e) => setNewWeight(e.target.value)} placeholder={String(pet.weightLbs || "")} />
+                <Input type="number" step="0.1" disabled={savingWeight} value={newWeight} onChange={(e) => setNewWeight(e.target.value)} placeholder={String(pet.weightLbs || "")} />
               </div>
-              <Button onClick={addWeight} disabled={!newWeight}>Log</Button>
+              <Button onClick={addWeight} disabled={!newWeight || savingWeight}>{savingWeight ? "Saving…" : "Log"}</Button>
             </div>
+            {weightError && <p role="alert" className="text-sm text-destructive">{weightError}</p>}
             <div className="space-y-2">
               <Label>BCS Score: {newBcs}/9</Label>
-              <Slider value={[newBcs]} onValueChange={(vals) => { if (Array.isArray(vals) && vals.length > 0) setNewBcs(vals[0]); }} min={1} max={9} step={1} />
+              <Slider disabled={savingWeight} value={[newBcs]} onValueChange={(vals) => { if (Array.isArray(vals) && vals.length > 0) setNewBcs(vals[0]); }} min={1} max={9} step={1} />
               <p className="text-xs text-muted-foreground">{newBcs < 5 ? "Underweight" : newBcs === 5 ? "Ideal" : "Overweight"}</p>
             </div>
           </CardContent>
